@@ -1,0 +1,109 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 @startuml\
+skinparam classAttributeIconSize 0\
+\
+class Project \{\
+  Long id\
+  String name\
+  String repoUrl\
+\}\
+\
+class PipelineDefinition \{\
+  Long id\
+  String name\
+\}\
+\
+class StageDefinition \{\
+  Long id\
+  String name\
+  int orderIndex\
+\}\
+\
+class JobDefinition \{\
+  Long id\
+  String name\
+  String commandType\
+  String commandConfig\
+\}\
+\
+class PipelineRun \{\
+  Long id\
+  LocalDateTime createdAt\
+  LocalDateTime updatedAt\
+\}\
+\
+interface BuildState\
+class CreatedState\
+class QueuedState\
+class RunningState\
+class SucceededState\
+class FailedState\
+class CancelledState\
+\
+class JobRun \{\
+  Long id\
+  String logPath\
+\}\
+\
+interface JobState\
+class JobPendingState\
+class JobRunningState\
+class JobSucceededState\
+class JobFailedState\
+\
+class Agent \{\
+  Long id\
+  String name\
+  String status    // \uc0\u1085 \u1072 \u1087 \u1088 \u1080 \u1082 \u1083 \u1072 \u1076 , enum\
+  LocalDateTime lastHeartbeat\
+\}\
+\
+' \uc0\u1047 \u1074 \'92\u1103 \u1079 \u1082 \u1080  \u1076 \u1086 \u1084 \u1077 \u1085 \u1085 \u1080 \u1093  \u1089 \u1091 \u1090 \u1085 \u1086 \u1089 \u1090 \u1077 \u1081 \
+Project "1" -- "0..*" PipelineDefinition\
+PipelineDefinition "1" -- "0..*" StageDefinition\
+StageDefinition "1" -- "0..*" JobDefinition\
+\
+PipelineDefinition "1" -- "0..*" PipelineRun\
+PipelineRun "1" -- "0..*" JobRun\
+JobDefinition "1" -- "0..*" JobRun\
+\
+PipelineRun "1" o-- "1" BuildState\
+BuildState <|.. CreatedState\
+BuildState <|.. QueuedState\
+BuildState <|.. RunningState\
+BuildState <|.. SucceededState\
+BuildState <|.. FailedState\
+BuildState <|.. CancelledState\
+\
+JobRun "1" o-- "1" JobState\
+JobState <|.. JobPendingState\
+JobState <|.. JobRunningState\
+JobState <|.. JobSucceededState\
+JobState <|.. JobFailedState\
+\
+Agent "1" -- "0..*" JobRun : executes\
+\
+' \uc0\u1056 \u1077 \u1087 \u1086 \u1079 \u1080 \u1090 \u1086 \u1088 \u1110 \u1111  (Spring Data)\
+interface ProjectRepository\
+interface PipelineDefinitionRepository\
+interface StageDefinitionRepository\
+interface JobDefinitionRepository\
+interface PipelineRunRepository\
+interface JobRunRepository\
+interface AgentRepository\
+\
+ProjectRepository .. Project\
+PipelineDefinitionRepository .. PipelineDefinition\
+StageDefinitionRepository .. StageDefinition\
+JobDefinitionRepository .. JobDefinition\
+PipelineRunRepository .. PipelineRun\
+JobRunRepository .. JobRun\
+AgentRepository .. Agent\
+\
+@enduml}
